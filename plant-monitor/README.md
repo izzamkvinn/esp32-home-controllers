@@ -1,7 +1,7 @@
 # plant-monitor
 
-Keeps an eye on a potted plant. Right now it only reads the soil moisture
-sensor and prints the raw value over serial.
+Keeps an eye on a potted plant. Right now it reads the soil moisture sensor
+and prints the moisture % over serial.
 
 ## Wiring
 
@@ -11,9 +11,21 @@ sensor and prints the raw value over serial.
 | Sensor VCC | 3V3 |
 | Sensor GND | GND |
 
+## Calibration
+
+Default values are from my sensor (`moisture.c`):
+
+- dry (in air): ~2870
+- wet (in water): ~1260
+
+Yours will probably be a bit different, check the raw value in the serial
+log with the sensor in air and in a glass of water, then change
+`MOISTURE_DEFAULT_DRY` / `MOISTURE_DEFAULT_WET`.
+
 ## Todo
 
 - [x] read soil sensor
-- [ ] calibrate dry / wet and show %
+- [x] calibrate dry / wet and show %
+- [ ] save calibration (NVS)
 - [ ] relay + mini pump
 - [ ] DHT22 temperature / humidity

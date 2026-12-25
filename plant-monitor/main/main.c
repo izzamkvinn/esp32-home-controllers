@@ -16,10 +16,15 @@ void app_main(void)
 
     ESP_ERROR_CHECK(moisture_init());
 
+    int dry = 0, wet = 0;
+    moisture_get_calibration(&dry, &wet);
+    ESP_LOGI(TAG, "using calibration dry=%d wet=%d", dry, wet);
+
     while (1) {
         int raw = 0;
-        if (moisture_read_raw(&raw) == ESP_OK) {
-            ESP_LOGI(TAG, "soil raw = %d", raw);
+        int pct = 0;
+        if (moisture_read_raw(&raw) == ESP_OK && moisture_read_percent(&pct) == ESP_OK) {
+            ESP_LOGI(TAG, "soil raw = %d  moisture = %d%%", raw, pct);
         } else {
             ESP_LOGW(TAG, "moisture read failed");
         }
