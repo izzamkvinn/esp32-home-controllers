@@ -7,7 +7,7 @@ ESP-IDF. Each folder is a standalone ESP-IDF project.
 
 | Folder | What it does | Status |
 |---|---|---|
-| [`plant-monitor`](plant-monitor) | Reads soil moisture and (eventually) waters the plant with a small pump | 🚧 in progress |
+| [`plant-monitor`](plant-monitor) | Reads soil moisture and (eventually) waters the plant with a small pump | in progress |
 
 More coming.
 
