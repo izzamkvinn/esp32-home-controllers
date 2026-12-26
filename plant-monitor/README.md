@@ -10,6 +10,8 @@ and prints the moisture % over serial.
 | Capacitive soil sensor AOUT | GPIO34 |
 | Sensor VCC | 3V3 |
 | Sensor GND | GND |
+| Relay IN (5V mini pump, active-low) | GPIO26 |
+| Relay VCC / GND | 5V / GND |
 
 ## Calibration
 
@@ -27,5 +29,6 @@ log with the sensor in air and in a glass of water, then change
 - [x] read soil sensor
 - [x] calibrate dry / wet and show %
 - [ ] save calibration (NVS)
-- [ ] relay + mini pump
+- [x] relay driver for pump
+- [ ] auto-water threshold
 - [ ] DHT22 temperature / humidity
