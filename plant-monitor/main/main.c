@@ -6,10 +6,15 @@
 
 #include "moisture.h"
 #include "relay.h"
+#include "watering.h"
 
 #define READ_INTERVAL_MS 2000
 #define PUMP_RELAY_GPIO  GPIO_NUM_26
 #define PUMP_ACTIVE_LOW  true
+
+/* hysteresis band so the relay doesn't chatter around one number */
+#define WATER_START_PCT  30
+#define WATER_STOP_PCT   55
 
 static const char *TAG = "plant";
 
@@ -19,6 +24,7 @@ void app_main(void)
 
     ESP_ERROR_CHECK(relay_init(PUMP_RELAY_GPIO, PUMP_ACTIVE_LOW));
     ESP_ERROR_CHECK(moisture_init());
+    ESP_ERROR_CHECK(watering_init(WATER_START_PCT, WATER_STOP_PCT));
 
     int dry = 0, wet = 0;
     moisture_get_calibration(&dry, &wet);
@@ -28,13 +34,19 @@ void app_main(void)
         int raw = 0;
         int pct = 0;
         if (moisture_read_raw(&raw) == ESP_OK && moisture_read_percent(&pct) == ESP_OK) {
+            if (watering_update(pct) != ESP_OK) {
+                ESP_LOGW(TAG, "watering update failed");
+            }
             ESP_LOGI(TAG, "soil raw = %d  moisture = %d%%  pump = %s",
                      raw, pct, relay_is_on() ? "on" : "off");
         } else {
             ESP_LOGW(TAG, "moisture read failed");
+            if (relay_is_on()) {
+                (void)relay_set(false);
+            }
         }
 
-        // TODO: turn pump on/off based on moisture threshold
+        // TODO: max pump runtime safety cutoff
         // TODO: temp/humidity sensor
         vTaskDelay(pdMS_TO_TICKS(READ_INTERVAL_MS));
     }

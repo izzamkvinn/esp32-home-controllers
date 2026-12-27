@@ -1,7 +1,7 @@
 # plant-monitor
 
-Keeps an eye on a potted plant. Right now it reads the soil moisture sensor
-and prints the moisture % over serial.
+Keeps an eye on a potted plant. Reads the soil moisture sensor and switches
+a small 5V water pump with hysteresis (starts at <= 30%, stops at >= 55%).
 
 ## Wiring
 
@@ -30,5 +30,6 @@ log with the sensor in air and in a glass of water, then change
 - [x] calibrate dry / wet and show %
 - [ ] save calibration (NVS)
 - [x] relay driver for pump
-- [ ] auto-water threshold
+- [x] auto-water threshold + hysteresis
+- [ ] pump max-run safety timeout
 - [ ] DHT22 temperature / humidity
