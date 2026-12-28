@@ -1,7 +1,9 @@
 # plant-monitor
 
 Keeps an eye on a potted plant. Reads the soil moisture sensor and switches
-a small 5V water pump with hysteresis (starts at <= 30%, stops at >= 55%).
+a small 5V water pump with hysteresis (starts at <= 30%, stops at >= 55%),
+with a 15-second max-run safety lockout in case the reservoir runs dry or
+the probe slips out of the soil.
 
 ## Wiring
 
@@ -31,5 +33,5 @@ log with the sensor in air and in a glass of water, then change
 - [ ] save calibration (NVS)
 - [x] relay driver for pump
 - [x] auto-water threshold + hysteresis
-- [ ] pump max-run safety timeout
+- [x] pump max-run safety timeout
 - [ ] DHT22 temperature / humidity

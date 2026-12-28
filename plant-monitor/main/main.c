@@ -16,6 +16,9 @@
 #define WATER_START_PCT  30
 #define WATER_STOP_PCT   55
 
+/* cut pump if a single watering run exceeds 15s (empty tank / loose probe) */
+#define PUMP_MAX_RUN_MS  15000
+
 static const char *TAG = "plant";
 
 void app_main(void)
@@ -24,7 +27,7 @@ void app_main(void)
 
     ESP_ERROR_CHECK(relay_init(PUMP_RELAY_GPIO, PUMP_ACTIVE_LOW));
     ESP_ERROR_CHECK(moisture_init());
-    ESP_ERROR_CHECK(watering_init(WATER_START_PCT, WATER_STOP_PCT));
+    ESP_ERROR_CHECK(watering_init(WATER_START_PCT, WATER_STOP_PCT, PUMP_MAX_RUN_MS));
 
     int dry = 0, wet = 0;
     moisture_get_calibration(&dry, &wet);
@@ -37,8 +40,11 @@ void app_main(void)
             if (watering_update(pct) != ESP_OK) {
                 ESP_LOGW(TAG, "watering update failed");
             }
+            const char *pump_state = watering_is_faulted()
+                                         ? "lockout"
+                                         : (relay_is_on() ? "on" : "off");
             ESP_LOGI(TAG, "soil raw = %d  moisture = %d%%  pump = %s",
-                     raw, pct, relay_is_on() ? "on" : "off");
+                     raw, pct, pump_state);
         } else {
             ESP_LOGW(TAG, "moisture read failed");
             if (relay_is_on()) {
@@ -46,7 +52,6 @@ void app_main(void)
             }
         }
 
-        // TODO: max pump runtime safety cutoff
         // TODO: temp/humidity sensor
         vTaskDelay(pdMS_TO_TICKS(READ_INTERVAL_MS));
     }
