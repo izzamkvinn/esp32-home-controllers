@@ -14,6 +14,8 @@ the probe slips out of the soil.
 | Sensor GND | GND |
 | Relay IN (5V mini pump, active-low) | GPIO26 |
 | Relay VCC / GND | 5V / GND |
+| DHT22 DATA (4.7k pull-up to 3V3) | GPIO4 |
+| DHT22 VCC / GND | 3V3 / GND |
 
 ## Calibration
 
@@ -34,4 +36,4 @@ log with the sensor in air and in a glass of water, then change
 - [x] relay driver for pump
 - [x] auto-water threshold + hysteresis
 - [x] pump max-run safety timeout
-- [ ] DHT22 temperature / humidity
+- [x] DHT22 temperature / humidity (still getting occasional checksum/timeout errors)
