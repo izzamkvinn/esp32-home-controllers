@@ -36,4 +36,5 @@ log with the sensor in air and in a glass of water, then change
 - [x] relay driver for pump
 - [x] auto-water threshold + hysteresis
 - [x] pump max-run safety timeout
-- [x] DHT22 temperature / humidity (still getting occasional checksum/timeout errors)
+- [x] DHT22 temperature / humidity
+- [ ] move sensor reads into their own FreeRTOS task
