@@ -37,4 +37,5 @@ log with the sensor in air and in a glass of water, then change
 - [x] auto-water threshold + hysteresis
 - [x] pump max-run safety timeout
 - [x] DHT22 temperature / humidity
-- [ ] move sensor reads into their own FreeRTOS task
+- [x] move sensor reads into their own FreeRTOS task
+- [ ] menuconfig options for pins / thresholds
