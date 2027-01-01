@@ -3,14 +3,18 @@
 #include "esp_adc/adc_oneshot.h"
 #include "esp_check.h"
 #include "esp_log.h"
+#include "sdkconfig.h"
 
 #define MOISTURE_ADC_UNIT     ADC_UNIT_1
-#define MOISTURE_ADC_CHANNEL  ADC_CHANNEL_6 /* GPIO34 */
+#define MOISTURE_ADC_CHANNEL  ((adc_channel_t)CONFIG_PLANT_SOIL_ADC_CHANNEL)
 #define MOISTURE_SAMPLES      16
 
-/* measured on my sensor: in air ~2870, in a glass of water ~1260 */
-#define MOISTURE_DEFAULT_DRY  2870
-#define MOISTURE_DEFAULT_WET  1260
+/* defaults come from menuconfig (measured on my sensor: air ~2870, water ~1260) */
+#define MOISTURE_DEFAULT_DRY  CONFIG_PLANT_SOIL_DRY_RAW
+#define MOISTURE_DEFAULT_WET  CONFIG_PLANT_SOIL_WET_RAW
+
+_Static_assert(MOISTURE_DEFAULT_DRY > MOISTURE_DEFAULT_WET + 100,
+               "PLANT_SOIL_DRY_RAW must exceed PLANT_SOIL_WET_RAW by > 100");
 
 static const char *TAG = "moisture";
 

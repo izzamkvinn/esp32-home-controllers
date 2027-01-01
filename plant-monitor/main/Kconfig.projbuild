@@ -1,0 +1,80 @@
+menu "Plant Monitor Configuration"
+
+    config PLANT_SOIL_ADC_CHANNEL
+        int "Soil moisture ADC1 channel"
+        range 0 7
+        default 6
+        help
+            ADC1 channel wired to the capacitive soil sensor analog output.
+            On ESP32, ADC1 channel 6 corresponds to GPIO34.
+
+    config PLANT_SOIL_DRY_RAW
+        int "Default dry calibration raw ADC value"
+        range 100 4095
+        default 2870
+        help
+            Raw 12-bit ADC reading with the capacitive sensor dry in open air.
+
+    config PLANT_SOIL_WET_RAW
+        int "Default wet calibration raw ADC value"
+        range 0 4000
+        default 1260
+        help
+            Raw 12-bit ADC reading with the capacitive sensor submerged in water.
+
+    config PLANT_PUMP_RELAY_GPIO
+        int "Pump relay GPIO number"
+        range 0 33
+        default 26
+        help
+            Output-capable GPIO connected to the pump relay IN pin.
+            GPIOs 34..39 are input-only on ESP32 and cannot drive a relay.
+
+    config PLANT_PUMP_ACTIVE_LOW
+        bool "Pump relay is active-low"
+        default y
+        help
+            Enable for common optocoupled relay modules where pulling IN low
+            energizes the relay coil.
+
+    config PLANT_DHT22_GPIO
+        int "DHT22 data GPIO number"
+        range 0 33
+        default 4
+        help
+            Bidirectional GPIO connected to DHT22 DATA (requires a 4.7k-10k
+            pull-up resistor to 3V3).
+
+    config PLANT_READ_INTERVAL_MS
+        int "Sensor polling interval (ms)"
+        range 2000 600000
+        default 2000
+        help
+            Period between sensor snapshots in milliseconds. Must be at least
+            2000 ms to respect the DHT22 minimum sampling period.
+
+    config PLANT_WATER_START_PCT
+        int "Watering start threshold (%)"
+        range 0 95
+        default 30
+        help
+            Turn the water pump on when soil moisture is at or below this
+            percentage.
+
+    config PLANT_WATER_STOP_PCT
+        int "Watering stop threshold (%)"
+        range 5 100
+        default 55
+        help
+            Turn the water pump off once soil moisture reaches or exceeds
+            this percentage. Must be greater than PLANT_WATER_START_PCT.
+
+    config PLANT_PUMP_MAX_RUN_MS
+        int "Pump max continuous runtime safety cutoff (ms)"
+        range 1000 120000
+        default 15000
+        help
+            Maximum duration for a single watering run before shutting off
+            the relay and latching a safety lockout.
+
+endmenu

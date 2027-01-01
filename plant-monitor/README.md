@@ -17,16 +17,19 @@ the probe slips out of the soil.
 | DHT22 DATA (4.7k pull-up to 3V3) | GPIO4 |
 | DHT22 VCC / GND | 3V3 / GND |
 
-## Calibration
+## Configuration & Calibration
 
-Default values are from my sensor (`moisture.c`):
+Pins, polling interval, watering thresholds, and pump safety timeout live
+under `idf.py menuconfig` -> `Plant Monitor Configuration`.
 
-- dry (in air): ~2870
-- wet (in water): ~1260
+Default soil calibration values (measured on my v1.2 sensor):
 
-Yours will probably be a bit different, check the raw value in the serial
-log with the sensor in air and in a glass of water, then change
-`MOISTURE_DEFAULT_DRY` / `MOISTURE_DEFAULT_WET`.
+- dry (in air): ~2870 (`PLANT_SOIL_DRY_RAW`)
+- wet (in water): ~1260 (`PLANT_SOIL_WET_RAW`)
+
+Yours will probably be a bit different: check the raw value in the serial
+log with the sensor in air and in a glass of water, then set them in
+`idf.py menuconfig`.
 
 ## Todo
 
@@ -38,4 +41,4 @@ log with the sensor in air and in a glass of water, then change
 - [x] pump max-run safety timeout
 - [x] DHT22 temperature / humidity
 - [x] move sensor reads into their own FreeRTOS task
-- [ ] menuconfig options for pins / thresholds
+- [x] menuconfig options for pins / thresholds

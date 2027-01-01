@@ -3,6 +3,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "esp_log.h"
+#include "sdkconfig.h"
 
 #include "dht22.h"
 #include "moisture.h"
@@ -10,20 +11,27 @@
 #include "sensors.h"
 #include "watering.h"
 
-#define READ_INTERVAL_MS 2000
-#define PUMP_RELAY_GPIO  GPIO_NUM_26
-#define PUMP_ACTIVE_LOW  true
-#define DHT22_GPIO       GPIO_NUM_4
+#define READ_INTERVAL_MS   CONFIG_PLANT_READ_INTERVAL_MS
+#define PUMP_RELAY_GPIO    ((gpio_num_t)CONFIG_PLANT_PUMP_RELAY_GPIO)
+#ifdef CONFIG_PLANT_PUMP_ACTIVE_LOW
+#define PUMP_ACTIVE_LOW    true
+#else
+#define PUMP_ACTIVE_LOW    false
+#endif
+#define DHT22_GPIO         ((gpio_num_t)CONFIG_PLANT_DHT22_GPIO)
 
 /* hysteresis band so the relay doesn't chatter around one number */
-#define WATER_START_PCT  30
-#define WATER_STOP_PCT   55
+#define WATER_START_PCT    CONFIG_PLANT_WATER_START_PCT
+#define WATER_STOP_PCT     CONFIG_PLANT_WATER_STOP_PCT
 
-/* cut pump if a single watering run exceeds 15s (empty tank / loose probe) */
-#define PUMP_MAX_RUN_MS  15000
+_Static_assert(WATER_START_PCT < WATER_STOP_PCT,
+               "PLANT_WATER_START_PCT must be less than PLANT_WATER_STOP_PCT");
+
+/* cut pump if a single watering run exceeds cutoff (empty tank / loose probe) */
+#define PUMP_MAX_RUN_MS    ((uint32_t)CONFIG_PLANT_PUMP_MAX_RUN_MS)
 
 /* if no sample shows up for 3 periods, assume the sensor task is stuck */
-#define SAMPLE_TIMEOUT_MS (READ_INTERVAL_MS * 3)
+#define SAMPLE_TIMEOUT_MS  (READ_INTERVAL_MS * 3)
 
 static const char *TAG = "plant";
 
