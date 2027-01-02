@@ -29,16 +29,19 @@ Default soil calibration values (measured on my v1.2 sensor):
 
 Yours will probably be a bit different: check the raw value in the serial
 log with the sensor in air and in a glass of water, then set them in
-`idf.py menuconfig`.
+`idf.py menuconfig` or via `moisture_set_calibration()` (which saves both
+points to NVS under the `plant_cal` namespace so they persist across
+reboots).
 
 ## Todo
 
 - [x] read soil sensor
 - [x] calibrate dry / wet and show %
-- [ ] save calibration (NVS)
+- [x] save calibration (NVS)
 - [x] relay driver for pump
 - [x] auto-water threshold + hysteresis
 - [x] pump max-run safety timeout
 - [x] DHT22 temperature / humidity
 - [x] move sensor reads into their own FreeRTOS task
 - [x] menuconfig options for pins / thresholds
+- [ ] status LED blink patterns
